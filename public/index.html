@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Announcement Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient"></div>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">Speech Coach</p>
+            <h1>Announcement Assistant</h1>
+          </div>
+          <select id="languageSelect" class="language-select">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+        <p>
+          Record your speech, compare it against your script, and get AI coaching on loudness,
+          clarity, pacing, and emphasis.
+        </p>
+      </header>
+
+      <section class="grid">
+        <article class="card script-card">
+          <h2 data-label="addScript">1) Add Your Script</h2>
+          <label for="scriptInput">What you plan to say</label>
+          <textarea
+            id="scriptInput"
+            placeholder="Paste your full speech here..."
+            data-placeholder="scriptPlaceholder"
+            rows="9"
+          ></textarea>
+
+          <label for="emphasisInput" data-label="emphasisLabel">Emphasis phrases (comma-separated)</label>
+          <input
+            id="emphasisInput"
+            type="text"
+            placeholder='Example: i LOVE bananas and apples, thank you everyone'
+            data-placeholder="emphasisPlaceholder"
+          />
+        </article>
+
+        <article class="card recorder-card">
+          <h2 data-label="recordPractice">2) Record Practice</h2>
+          <div class="meter-wrap">
+            <div class="meter-labels">
+              <span data-label="meterQuiet">Quiet</span>
+              <span data-label="meterLoud">Loud</span>
+            </div>
+            <div class="meter-track">
+              <div id="volumeMeter" class="meter-fill"></div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="startBtn" class="btn btn-primary" data-label="start">Start</button>
+            <button id="stopBtn" class="btn btn-ghost" disabled data-label="stop">Stop</button>
+          </div>
+
+          <p id="statusText" class="status" data-label="idle">Idle</p>
+
+          <div class="stats">
+            <div>
+              <h3 data-label="avgVolumeLabel">Avg Volume</h3>
+              <p id="avgVolume">- dB</p>
+            </div>
+            <div>
+              <h3 data-label="paceLabel">Pace</h3>
+              <p id="pace">- WPM</p>
+            </div>
+            <div>
+              <h3 data-label="scriptMatchLabel">Script Match</h3>
+              <p id="scriptMatch">- %</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card transcript-card">
+        <h2 data-label="liveTranscript">Live Transcript</h2>
+        <p id="transcriptOutput" class="transcript" data-placeholder="transcriptPlaceholder">
+          Your recognized speech will appear here while recording...
+        </p>
+      </section>
+
+      <section class="card feedback-card">
+        <h2 data-label="coachingFeedback">3) Coaching Feedback</h2>
+        <button id="analyzeBtn" class="btn btn-accent" disabled data-label="analyzeBtn">Analyze My Speech</button>
+
+        <div id="feedbackContainer" class="feedback-container hidden">
+          <p id="summary"></p>
+          <p id="confidence"></p>
+          <div>
+            <h3 data-label="strengths">Strengths</h3>
+            <ul id="strengthsList"></ul>
+          </div>
+          <div>
+            <h3 data-label="improvements">Improvements</h3>
+            <ul id="improvementsList"></ul>
+          </div>
+          <div>
+            <h3 data-label="practiceDrillLabel">Practice Drill</h3>
+            <p id="practiceDrill"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
